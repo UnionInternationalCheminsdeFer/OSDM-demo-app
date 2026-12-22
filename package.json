@@ -37,7 +37,7 @@
     "prettier": "^3.10.3",
     "tailwindcss": "^3.4.19",
     "typescript": "~6.0.3",
-    "vite": "^6.4.6",
+    "vite": "^8.4.4",
     "vite-plugin-vue-devtools": "^7.7.10",
     "vue-tsc": "^3.4.4"
   }
