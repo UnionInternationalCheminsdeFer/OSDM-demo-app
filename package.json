@@ -14,7 +14,7 @@
   },
   "dependencies": {
     "@sbb-esta/lyne-elements": "^1.16.0",
-    "@sbb-esta/lyne-elements-experimental": "^1.16.0",
+    "@sbb-esta/lyne-elements-experimental": "^5.16.1",
     "js-levenshtein": "^1.1.6",
     "openapi-fetch": "^0.13.8",
     "pinia": "^2.3.1",
