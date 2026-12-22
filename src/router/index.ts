@@ -202,20 +202,13 @@ const handleFulfillment = async (to: RouteLocationNormalizedGeneric) => {
 
     // Update passenger information
     const passengers = usePassengerStore().passengers
-    await Promise.all(passengers.map((p) => {
-      if (to.query.bookingId) {
-        OSDM?.booking.updatePassengerInformation(
-          p,
-          p.id,
-          to.query.bookingId.toString()
-        )
-      }
-    }))
+    const bookingId = to.query.bookingId.toString()
+    await Promise.all(passengers.map((p) =>
+      OSDM?.booking.updatePassengerInformation(p, bookingId, p.id)
+    ))
 
     // Request booking fulfillment
-    await OSDM?.booking.fulfillBooking(
-      to.query.bookingId.toString()
-    )
+    await OSDM?.booking.fulfillBooking(bookingId)
   } else {
     // ToDo: Error handling + routing
     // e.g. GoTo Search

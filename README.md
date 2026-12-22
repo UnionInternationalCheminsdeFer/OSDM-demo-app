@@ -96,23 +96,17 @@ This is a short guide to setup your own development environment of the OSDM Demo
    $ npm install
    ```
 
-3. Setup enviroment:
-
-   ```sh
-   $ echo VITE_REQUESTOR_HEADER=osdm_demo_app > .env
-   ```
-
-   You might set a different requestor - giving the sandbox context about the client - if needed.
-
-4. Starting the App:
+3. Starting the App:
    ```sh
    $ npm run dev
    ```
    <p align="right">(<a href="#top">back to top</a>)</p>
 
-5. Enter Sandbox credentials:
+4. Enter Sandbox credentials:
 
     To explore the App, a sandbox with client-id and client-secret is required (entered at the landing page of the app), you can check all available sandboxes [here][sandbox-list-url].
+
+    You can also set a requestor there - giving the sandbox context about the client - if needed. The `Requestor` header is only sent when a value is provided.
 
 <!-- ROADMAP -->
 ## Roadmap

@@ -1,9 +1,9 @@
 # build stage
-FROM node:22-alpine AS build-stage
+FROM node:26-alpine AS build-stage
 WORKDIR /app
 COPY . .
-RUN yarn
-RUN yarn run build-only
+RUN npm ci
+RUN npm run build-only
 
 # production stage
 FROM nginx:stable-alpine AS production-stage

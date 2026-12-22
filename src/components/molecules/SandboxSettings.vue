@@ -30,6 +30,10 @@
                         <label>Client Secret</label>
                         <input type="password" placeholder="0000000000" v-model="clientSecret" name="message" />
                     </sbb-form-field>
+                    <sbb-form-field error-space="none" size="m" class="md:w-96">
+                        <label>Requestor (optional)</label>
+                        <input placeholder="osdm_demo_app" v-model="requestor" name="requestor" />
+                    </sbb-form-field>
                     <sbb-button type="submit" size="m" sbb-overlay-close="" @click="handleSubmit">
                         Set Auth details
                     </sbb-button>
@@ -55,6 +59,7 @@ export default {
             serverURL: '',
             clientId: '',
             clientSecret: '',
+            requestor: '',
         }
     },
     setup() {
@@ -68,6 +73,7 @@ export default {
             this.serverURL = useAuthStore().sandboxURL;
             this.clientId = useAuthStore().clientId;
             this.clientSecret = useAuthStore().clientSecret;
+            this.requestor = useAuthStore().requestor;
         }
     },
     methods: {
@@ -76,8 +82,8 @@ export default {
         },
         handleSubmit(event: Event) {
             event.preventDefault()
-            useAuthStore().setAccessDetails(this.serverURL, this.clientId, this.clientSecret);
-            this.OSDM?.setEndpoint(this.serverURL)
+            useAuthStore().setAccessDetails(this.serverURL, this.clientId, this.clientSecret, this.requestor);
+            this.OSDM?.setEndpoint(this.serverURL, this.requestor)
         }
     }
 }
