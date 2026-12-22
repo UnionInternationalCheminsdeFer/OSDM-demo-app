@@ -6,21 +6,25 @@ export const useAuthStore = defineStore('auth', {
     sandboxURL: string,
     clientSecret: string,
     clientId: string,
+    requestor: string,
     accessToken: AccessToken
   } => ({
     sandboxURL: localStorage.getItem("sandboxURL") ?? '',
     clientSecret: localStorage.getItem("clientSecret") ?? '',
     clientId: localStorage.getItem("clientId") ?? '',
+    requestor: localStorage.getItem("requestor") ?? '',
     accessToken: new AccessToken(),
   }),
   actions: {
-    setAccessDetails(sandboxURL: string, clientId: string, clientSecret: string,) {
+    setAccessDetails(sandboxURL: string, clientId: string, clientSecret: string, requestor: string) {
       this.sandboxURL = sandboxURL
       this.clientSecret = clientSecret
       this.clientId = clientId
+      this.requestor = requestor
       localStorage.setItem("sandboxURL", sandboxURL);
       localStorage.setItem("clientSecret", clientSecret);
       localStorage.setItem("clientId", clientId);
+      localStorage.setItem("requestor", requestor);
     },
   },
 })

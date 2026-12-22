@@ -6,6 +6,10 @@ import { OSDMOffer } from './offer'
 import { OSDMTrip } from './trip'
 import { OSDMBooking } from './booking'
 
+// The schema marks the Requestor header as required, but it is only sent when configured:
+// openapi-fetch leaves out headers whose value is undefined.
+const normalizeRequestor = (requestor: string) => (requestor.trim() || undefined) as string
+
 export class OSDM {
     place: OSDMPlace
     trip: OSDMTrip
@@ -21,7 +25,7 @@ export class OSDM {
           })
 
         this._client = client;
-        this._requestor = requestor;
+        this._requestor = normalizeRequestor(requestor);
         this._middlewares = [];
         this.place = new OSDMPlace(this._client, this._requestor)
         this.trip = new OSDMTrip(this._client, this._requestor)
@@ -37,11 +41,12 @@ export class OSDM {
     }
 
     // ToDo: Find a better solution for this
-    setEndpoint(baseUrl: string) {
+    setEndpoint(baseUrl: string, requestor: string) {
         const client = createClient<paths>({
             baseUrl,
         })
         this._client = client;
+        this._requestor = normalizeRequestor(requestor);
         this._middlewares.forEach((m) => {
             this._client.use(m)
         })
