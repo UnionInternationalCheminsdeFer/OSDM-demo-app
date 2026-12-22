@@ -21,6 +21,8 @@ export const useAuthStore = defineStore('auth', {
       this.clientSecret = clientSecret
       this.clientId = clientId
       this.requestor = requestor
+      // Drop any token issued for the previous connection
+      this.accessToken = new AccessToken()
       localStorage.setItem("sandboxURL", sandboxURL);
       localStorage.setItem("clientSecret", clientSecret);
       localStorage.setItem("clientId", clientId);
