@@ -2,13 +2,13 @@
   <sbb-card>
     <div class="flex flex-col gap-4 pb-4">
       <h1>Passenger {{ passengerStoreIndex + 1 }}</h1>
-      <InputText name="First Name" :value="passenger.details?.firstName"
+      <InputText name="First Name" :value="passenger.detail?.firstName"
         @input="(event: InputEvent) => updatePassengerProperty('firstName', event)" />
-      <InputText name="Last Name" :value="passenger.details?.lastName"
+      <InputText name="Last Name" :value="passenger.detail?.lastName"
         @input="(event: InputEvent) => updatePassengerProperty('lastName', event)" />
-      <InputPhone name="Phone Number" :value="passenger.details?.lastName"
+      <InputPhone name="Phone Number" :value="passenger.detail?.phoneNumber"
         @input="(event: InputEvent) => updatePassengerProperty('phoneNumber', event)" />
-      <InputEmail name="E-Mail" :value="passenger.details?.lastName"
+      <InputEmail name="E-Mail" :value="passenger.detail?.email"
         @input="(event: InputEvent) => updatePassengerProperty('email', event)" />
     </div>
   </sbb-card>
