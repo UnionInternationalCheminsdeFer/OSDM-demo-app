@@ -19,29 +19,42 @@ export class AccessToken {
     if (!this.token || !this.tokenExpiration || this.tokenExpiration <= Date.now()) {
       await this.refresh()
     }
+    if (!this.token) {
+      return
+    }
     return `${this.tokenType} ${this.token}`
   }
 
   async refresh() {
-    const response = await fetch(
-      `${useAuthStore().sandboxURL}/oauth/token?grant_type=client_credentials&client_id=${useAuthStore().clientId}&client_secret=${useAuthStore().clientSecret}`,
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-      }
-    );
-    const data = await response.json();
+    this.token = null
+    this.tokenType = null
+    this.tokenExpiration = null
+
+    const { sandboxURL, clientId, clientSecret } = useAuthStore()
+    // RFC 6749 section 4.4.2: parameters go in a form-encoded body, not the query string
+    const response = await fetch(`${sandboxURL.replace(/\/+$/, '')}/oauth/token`, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/x-www-form-urlencoded',
+      },
+      body: new URLSearchParams({
+        grant_type: 'client_credentials',
+        client_id: clientId,
+        client_secret: clientSecret,
+      }),
+    })
+    const data = await response.json()
 
     if (!data.access_token || !data.token_type || !data.expires_in) {
-      this.token = null
-      this.tokenType = null
-      this.tokenExpiration = null
+      console.error(
+        `Token request failed (${response.status}): ${data.error_description ?? data.error ?? 'invalid token response'}`,
+      )
+      return
     }
     this.token = data.access_token
     this.tokenType = data.token_type
-    this.tokenExpiration = Date.now() + data.expires_in
+    // expires_in is in seconds
+    this.tokenExpiration = Date.now() + data.expires_in * 1000
   }
 }
 
